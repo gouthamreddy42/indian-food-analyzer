@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGenie - AI Diet Recommender</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Background Pattern -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <!-- Login Section -->
+    <section id="login-section" class="container active">
+        <div class="card login-card">
+            <div class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <h2>NutriGenie</h2>
+            </div>
+            <p class="subtitle">Your personal AI nutritionist</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-envelope icon"></i>
+                    <input type="email" id="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock icon"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Login <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Main App Section -->
+    <section id="main-section" class="container hidden">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-leaf"></i>
+                <h2>NutriGenie</h2>
+            </div>
+            <button id="logout-btn" class="btn btn-outline"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </header>
+
+        <div class="dashboard-grid">
+            
+            <!-- Diet Recommendation Form -->
+            <div class="card form-card">
+                <h3><i class="fa-solid fa-clipboard-list text-primary"></i> Get Your Diet Plan</h3>
+                <form id="diet-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" placeholder="e.g. 25" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="" disabled selected>Select</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" placeholder="e.g. 175" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="e.g. 70" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="conditions">Health Conditions</label>
+                        <input type="text" id="conditions" placeholder="e.g. Diabetes, BP, or None" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="goal">Fitness Goal</label>
+                        <select id="goal" required>
+                            <option value="" disabled selected>Select your goal</option>
+                            <option value="Weight Loss">Weight Loss</option>
+                            <option value="Muscle Gain">Muscle Gain</option>
+                            <option value="Maintenance">Maintenance</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="get-diet-btn">
+                        Get Diet Plan <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Diet Plan Result Area -->
+            <div class="card result-card" id="diet-result-section">
+                <h3><i class="fa-solid fa-calendar-check text-primary"></i> Your Personalized Plan</h3>
+                <div id="diet-loader" class="loader hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing health profile...</p>
+                </div>
+                <div id="diet-content" class="result-content placeholder-state">
+                    <i class="fa-solid fa-file-signature text-muted"></i>
+                    <p>Fill out the form to generate your AI diet plan.</p>
+                </div>
+            </div>
+
+            <!-- Nutrition Analysis Form -->
+            <div class="card form-card">
+                <h3><i class="fa-solid fa-magnifying-glass-chart text-primary"></i> Analyze Food</h3>
+                <form id="nutrition-form">
+                    <div class="input-group">
+                        <label for="food-input">Food Name/Description (Optional if Image Uploaded)</label>
+                        <input type="text" id="food-input" placeholder="e.g. 2 slices of whole wheat bread">
+                    </div>
+
+                    <div class="input-group" style="margin-top: 0.5rem;">
+                        <label for="food-image-input">Upload Food Image <i class="fa-solid fa-camera text-primary"></i></label>
+                        <input type="file" id="food-image-input" accept="image/*" style="padding: 0.5rem; background: transparent; border: 1px dashed var(--primary-color);">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-secondary btn-block">
+                        Analyze Nutrition <i class="fa-solid fa-chart-pie"></i>
+                    </button>
+                </form>
+            </div>
+
+             <!-- Nutrition Analysis Result Area -->
+             <div class="card result-card" id="nutrition-result-section">
+                <h3><i class="fa-solid fa-apple-whole text-primary"></i> Nutrition Facts</h3>
+                <div id="nutrition-loader" class="loader hidden">
+                    <div class="spinner border-secondary"></div>
+                    <p>Analyzing food & checking cooking status...</p>
+                </div>
+                <div id="nutrition-content" class="result-content placeholder-state">
+                    <i class="fa-solid fa-utensils text-muted"></i>
+                    <p>Enter a food item to see calories, macros, and cooking suggestions.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="app-footer">
+        <p><strong>Professor:</strong> V. Vanaja ( Assistant Professor Data Science)</p>
+        <p><strong>Team:</strong>  CH. Gowtham Reddy, N. Chandan , P. Bhavya sri , U. Deepa, Shaik Vaseema.</p>
+    </footer>
+
+    <!-- Markdown Parser for API responses (Render simple basic formatting) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
